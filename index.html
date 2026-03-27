@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Conteúdo — Nutrição Brasil 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08031a;--bg-card:#1a1035;--bg-alt:#251748;--bege:#E0B3A1;--azul:#80C0FF;--roxo:#6F4D89;--green:#5ab78e;--white:#ffffff;--text:#f0eaf8;--muted:#c8bdd8;--border:rgba(111,77,137,.35);--sans:'DM Sans',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:72px;}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--roxo);border-radius:3px;}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,3,26,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:780px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;}
+.nav-brand{font-size:13px;font-weight:800;color:var(--white);letter-spacing:1px;text-transform:uppercase;text-decoration:none;}.nav-brand span{color:var(--bege);}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}.nav-links::-webkit-scrollbar{display:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;padding:6px 10px;border-radius:20px;white-space:nowrap;transition:all .25s;letter-spacing:.5px;text-transform:uppercase;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);background:rgba(111,77,137,.3);}
+
+.hero{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 24px 60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:-50%;background:radial-gradient(ellipse at 50% 40%,rgba(111,77,137,.2) 0%,transparent 55%);animation:glow 10s ease-in-out infinite alternate;}
+@keyframes glow{0%{transform:scale(1)}100%{transform:scale(1.05) translate(1%,-1%)}}
+.hero-badge{display:inline-block;padding:8px 24px;border:1px solid var(--bege);border-radius:30px;font-size:11px;font-weight:700;color:var(--bege);letter-spacing:3px;text-transform:uppercase;margin-bottom:24px;position:relative;z-index:1;animation:fadeUp .7s ease .2s both;}
+.hero-title{font-family:var(--serif);font-size:clamp(30px,7vw,56px);color:var(--white);line-height:1.1;margin-bottom:20px;position:relative;z-index:1;animation:fadeUp .7s ease .4s both;}.hero-title em{font-style:normal;color:var(--bege);}
+.hero-sub{font-size:clamp(15px,2.5vw,18px);color:#e8e0f2;max-width:520px;margin:0 auto;position:relative;z-index:1;animation:fadeUp .7s ease .6s both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+.section{max-width:780px;margin:0 auto;padding:64px 24px;}
+.divider{max-width:780px;margin:0 auto;padding:0 24px;}.divider hr{border:none;height:1px;background:var(--border);}
+.s-label{font-size:11px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:3px;margin-bottom:10px;}
+.s-title{font-family:var(--serif);font-size:clamp(24px,5vw,34px);color:var(--white);margin-bottom:14px;line-height:1.15;}
+.s-desc{font-size:16px;color:#e0d6ee;max-width:560px;margin-bottom:32px;}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}.reveal.vis{opacity:1;transform:translateY(0);}
+
+/* CONTENT TYPE CARDS */
+.type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.type-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px 20px;transition:all .25s;}
+.type-card:hover{border-color:rgba(111,77,137,.5);transform:translateY(-2px);}
+.type-icon{font-size:28px;margin-bottom:10px;}
+.type-name{font-size:15px;font-weight:700;color:var(--white);margin-bottom:6px;}
+.type-desc{font-size:13px;color:#e8e0f2;line-height:1.6;}
+.type-examples{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.7;font-style:italic;}
+
+/* TIPS */
+.tip-list{display:flex;flex-direction:column;gap:12px;}
+.tip{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;display:flex;align-items:flex-start;gap:14px;}
+.tip-num{width:32px;height:32px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--bg);flex-shrink:0;}
+.tip-text{font-size:14px;color:#e8e0f2;line-height:1.6;}.tip-text strong{color:var(--white);}
+
+/* TIMELINE DO DIA */
+.day-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;}
+.day-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px 18px;text-align:center;}
+.day-emoji{font-size:28px;margin-bottom:8px;}
+.day-when{font-size:12px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;}
+.day-what{font-size:13px;color:#e8e0f2;line-height:1.6;}
+
+/* REELS REFERENCE */
+.reels-section{margin-top:12px;}
+.reels-label{font-size:12px;font-weight:700;color:var(--bege);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;margin-top:28px;}
+.reels-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+.reel-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:20px;transition:all .25s;}
+.reel-card:hover{border-color:rgba(224,179,161,.3);transform:translateY(-2px);}
+.reel-tag{display:inline-block;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.reel-tag.bastidores{background:rgba(128,192,255,.12);color:var(--azul);}
+.reel-tag.experiencia{background:rgba(224,179,161,.12);color:var(--bege);}
+.reel-tag.viral{background:rgba(90,183,142,.12);color:var(--green);}
+.reel-desc{font-size:13px;color:#e8e0f2;line-height:1.5;margin-bottom:12px;}
+.reel-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--white);text-decoration:none;padding:8px 16px;background:rgba(111,77,137,.2);border:1px solid var(--border);border-radius:10px;transition:all .25s;}
+.reel-link:hover{background:rgba(111,77,137,.35);}
+.reel-link svg{width:16px;height:16px;fill:currentColor;}
+
+/* PHRASES */
+.phrase-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.phrase{padding:8px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;font-size:13px;color:#e8e0f2;font-style:italic;transition:all .2s;}
+.phrase:hover{border-color:rgba(224,179,161,.3);}
+
+/* HIGHLIGHT BOX */
+.highlight{background:linear-gradient(135deg,rgba(111,77,137,.15),rgba(90,183,142,.08));border:1px solid var(--border);border-radius:20px;padding:32px 28px;text-align:center;}
+.highlight h3{font-family:var(--serif);font-size:clamp(20px,4vw,26px);color:var(--white);margin-bottom:12px;}
+.highlight p{font-size:15px;color:#e8e0f2;max-width:480px;margin:0 auto;line-height:1.7;}
+.social-tag{display:inline-block;padding:8px 20px;background:rgba(128,192,255,.12);border:1px solid rgba(128,192,255,.25);border-radius:30px;font-size:14px;font-weight:700;color:var(--azul);margin:4px;}
+.social-tag.hash{background:rgba(224,179,161,.12);border-color:rgba(224,179,161,.25);color:var(--bege);}
+
+.footer{text-align:center;padding:48px 24px 32px;border-top:1px solid var(--border);}
+.footer-logos{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:20px;opacity:.5;}
+.footer-logos img{height:24px;width:auto;}
+.footer-text{font-size:12px;color:var(--muted);line-height:1.8;}.footer-text a{color:var(--roxo);text-decoration:none;}
+
+@media(max-width:640px){.nav-links{display:none;}.hero{min-height:auto;padding:110px 20px 50px;}.section{padding:48px 20px;}.type-grid{grid-template-columns:1fr;}.day-grid{grid-template-columns:1fr;}.reels-grid{grid-template-columns:1fr;}.highlight{padding:28px 20px;}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner"><a href="#" class="nav-brand">NB <span>Conteúdo</span></a><div class="nav-links"><a href="#oque">O que criar</a><a href="#dicas">Dicas</a><a href="#roteiro">Roteiro</a><a href="#referencias">Referências</a></div></div></nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Guia de Conteúdo</div>
+  <h1 class="hero-title">Mostre o evento<br><em>com o seu olhar.</em></h1>
+  <p class="hero-sub">Pode parecer muita coisa, mas é só para dividir com você todas as ideias que podemos desbravar juntos. Leia no seu ritmo.</p>
+</section>
+
+<!-- REGRA DE OURO -->
+<section class="section">
+  <div class="highlight reveal">
+    <h3>A regra mais importante</h3>
+    <p>Não queremos conteúdo perfeito. Queremos conteúdo <strong style="color:var(--white)">real</strong>. Não precisa ter milhares de seguidores. Precisa ter <strong style="color:var(--white)">consistência</strong>. Grave rápido, poste rápido, e mostre o que você está vivendo.</p>
+  </div>
+</section>
+<div class="divider"><hr></div>
+
+<!-- O QUE CRIAR -->
+<section class="section" id="oque">
+  <div class="reveal"><div class="s-label">O que criar</div><h2 class="s-title">Tipos de conteúdo que estamos buscando</h2><p class="s-desc">Escolha o que faz sentido para você. Não precisa fazer todos — um bom conteúdo já faz diferença.</p></div>
+  <div class="type-grid">
+    <div class="type-card reveal"><div class="type-icon">🎒</div><div class="type-name">Bag Experience</div><div class="type-desc">Abra a bag como um unboxing premium. Mostre os produtos, sua reação real.</div><div class="type-examples">"Isso aqui é absurdo…"<br>"Olha o que veio na bag"</div></div>
+    <div class="type-card reveal"><div class="type-icon">🎤</div><div class="type-name">Trechos de palestra</div><div class="type-desc">Uma frase forte, um momento de insight, sua reação durante a palestra.</div><div class="type-examples">"Se você atende emagrecimento, presta atenção nisso"</div></div>
+    <div class="type-card reveal"><div class="type-icon">🎬</div><div class="type-name">Bastidores</div><div class="type-desc">Chegada, fila, coffee, networking, energia do ambiente. Esse conteúdo gera muita conexão.</div><div class="type-examples">"Rotina de quem vai no Nutrição Brasil"</div></div>
+    <div class="type-card reveal"><div class="type-icon">🔥</div><div class="type-name">Leve e divertido</div><div class="type-desc">Expectativa vs. realidade. Humor rápido. Música em alta. Corte direto.</div><div class="type-examples">"O que eu achei que ia ser vs. o que está sendo"</div></div>
+    <div class="type-card reveal"><div class="type-icon">🧠</div><div class="type-name">Insight técnico</div><div class="type-desc">Algo que você aprendeu e que muda a prática clínica. Curto, provocativo, sem explicar tudo.</div><div class="type-examples">"3 insights que já mudaram meu consultório hoje"</div></div>
+    <div class="type-card reveal"><div class="type-icon">🏷️</div><div class="type-name">Marcas e produtos</div><div class="type-desc">Mostre o que descobriu na exposição. Natural, sem cara de propaganda.</div><div class="type-examples">"Não conhecia essa marca"<br>"Isso faz sentido pro paciente"</div></div>
+    <div class="type-card reveal" style="grid-column:1/-1;"><div class="type-icon">📖</div><div class="type-name">Conteúdo com narrativa (alto valor)</div><div class="type-desc">O ouro. Conte uma história: cheguei → expectativa → o que aconteceu → o que mudou em mim → conclusão. Pode ser um único vídeo ou uma sequência de stories.</div><div class="type-examples">"Eu vim pro Nutrição Brasil achando que ia aprender sobre emagrecimento… e saí com uma visão completamente diferente do paciente."</div></div>
+  </div>
+</section>
+<div class="divider"><hr></div>
+
+<!-- DICAS -->
+<section class="section" id="dicas">
+  <div class="reveal"><div class="s-label">Dicas rápidas</div><h2 class="s-title">O que faz um conteúdo funcionar</h2></div>
+  <div class="tip-list">
+    <div class="tip reveal"><div class="tip-num">1</div><div class="tip-text"><strong>Gancho forte nos primeiros 2 segundos.</strong> Se não prender ali, perdeu.</div></div>
+    <div class="tip reveal"><div class="tip-num">2</div><div class="tip-text"><strong>Cortes rápidos, sem enrolação.</strong> Vídeos entre 7 e 20 segundos. Texto na tela. Música com batida.</div></div>
+    <div class="tip reveal"><div class="tip-num">3</div><div class="tip-text"><strong>Mostre algo que a pessoa não viu ainda.</strong> Bastidores, ângulos diferentes, reações reais.</div></div>
+    <div class="tip reveal"><div class="tip-num">4</div><div class="tip-text"><strong>Misture emoção + informação.</strong> Não é só bonito. Não é só técnico. É os dois.</div></div>
+    <div class="tip reveal"><div class="tip-num">5</div><div class="tip-text"><strong>Termine com a sensação de "eu precisava estar lá."</strong> Esse é o teste final do conteúdo.</div></div>
+  </div>
+</section>
+<div class="divider"><hr></div>
+
+<!-- ROTEIRO DO DIA -->
+<section class="section" id="roteiro">
+  <div class="reveal"><div class="s-label">Roteiro do dia</div><h2 class="s-title">Quando gravar o quê</h2><p class="s-desc">Não precisa seguir à risca. É só um guia para você não perder os melhores momentos.</p></div>
+  <div class="day-grid">
+    <div class="day-card reveal"><div class="day-emoji">🌅</div><div class="day-when">Manhã</div><div class="day-what">Chegada, primeiro impacto, expectativa, check-in, bag experience</div></div>
+    <div class="day-card reveal"><div class="day-emoji">☀️</div><div class="day-when">Meio do dia</div><div class="day-what">Insights de palestra, trechos marcantes, bastidores, networking</div></div>
+    <div class="day-card reveal"><div class="day-emoji">🌙</div><div class="day-when">Final do evento</div><div class="day-what">Resumo do dia, o que mais marcou, sensação final, encerramento</div></div>
+    <div class="day-card reveal"><div class="day-emoji">📲</div><div class="day-when">Domingo / Pós</div><div class="day-what">Conteúdo mais profundo: "o que eu levei", "o que mudou", "vale a pena?"</div></div>
+  </div>
+</section>
+<div class="divider"><hr></div>
+
+<!-- FRASES PRONTAS -->
+<section class="section">
+  <div class="reveal"><div class="s-label">Ganchos prontos</div><h2 class="s-title">Frases para usar nos vídeos</h2><p class="s-desc">Copie, adapte, use como quiser. São ganchos que funcionam.</p></div>
+  <div class="phrase-grid reveal">
+    <div class="phrase">"Isso aqui mudou minha visão…"</div>
+    <div class="phrase">"Se você atende paciente, precisa ver isso"</div>
+    <div class="phrase">"Não é só emagrecimento…"</div>
+    <div class="phrase">"O problema não é falta de protocolo…"</div>
+    <div class="phrase">"O corpo não responde isolado"</div>
+    <div class="phrase">"3 coisas que aprendi hoje"</div>
+    <div class="phrase">"Eu vim achando uma coisa e saí com outra"</div>
+    <div class="phrase">"Isso ninguém fala em congresso"</div>
+  </div>
+</section>
+<div class="divider"><hr></div>
+
+<!-- REFERÊNCIAS -->
+<section class="section" id="referencias">
+  <div class="reveal"><div class="s-label">Referências</div><h2 class="s-title">Exemplos reais para se inspirar</h2><p class="s-desc">Assista antes do evento. Entenda o estilo, o ritmo, a energia. Depois, faça do seu jeito.</p></div>
+  <div class="reels-section reveal">
+    <div class="reels-label">🎬 Estilo Bastidores</div>
+    <div class="reels-grid">
+      <div class="reel-card">
+        <span class="reel-tag bastidores">Bastidores</span>
+        <div class="reel-desc">Chegada, energia do ambiente, corredores, a visão de quem está ali vivendo.</div>
+        <a href="https://www.instagram.com/reel/DRIkDOzDum8/" target="_blank" class="reel-link"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Ver referência 1</a>
+      </div>
+      <div class="reel-card">
+        <span class="reel-tag bastidores">Bastidores</span>
+        <div class="reel-desc">Momentos espontâneos, transições entre palestras, vida real no evento.</div>
+        <a href="https://www.instagram.com/reel/DRKmNUckZ-m/" target="_blank" class="reel-link"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Ver referência 2</a>
+      </div>
+    </div>
+
+    <div class="reels-label">✨ Estilo Experiência</div>
+    <div class="reels-grid">
+      <div class="reel-card">
+        <span class="reel-tag experiencia">Experiência</span>
+        <div class="reel-desc">A sensação de estar ali. Imersão, emoção, o que o evento faz sentir.</div>
+        <a href="https://www.instagram.com/reel/DOB1s6eiRd_/" target="_blank" class="reel-link"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Ver referência 1</a>
+      </div>
+      <div class="reel-card">
+        <span class="reel-tag experiencia">Experiência</span>
+        <div class="reel-desc">Captar o ambiente, as pessoas, a troca. O que faz o evento ser diferente.</div>
+        <a href="https://www.instagram.com/reel/DOCC7E_kmrG/" target="_blank" class="reel-link"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Ver referência 2</a>
+      </div>
+    </div>
+
+    <div class="reels-label">🚀 Estilo Viral</div>
+    <div class="reels-grid">
+      <div class="reel-card">
+        <span class="reel-tag viral">Viral</span>
+        <div class="reel-desc">Corte rápido, música em alta, gancho forte. O tipo de conteúdo que faz a pessoa querer compartilhar.</div>
+        <a href="https://www.instagram.com/reel/DOBZCVsDRgd/" target="_blank" class="reel-link"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Ver referência 1</a>
+      </div>
+      <div class="reel-card">
+        <span class="reel-tag viral">Viral</span>
+        <div class="reel-desc">Edição dinâmica, transições, texto na tela. Entretenimento com conteúdo.</div>
+        <a href="https://www.instagram.com/reel/DOEJGD1kRu5/" target="_blank" class="reel-link"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Ver referência 2</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"><hr></div>
+
+<!-- MARQUE -->
+<section class="section">
+  <div class="highlight reveal">
+    <h3>Marque a gente. A gente reposta.</h3>
+    <p>Toda publicação com a marcação e a hashtag será vista pela equipe. Vamos repostar e ampliar o seu alcance.</p>
+    <div style="margin-top:20px;">
+      <span class="social-tag">@nutricaobrasil.expo</span>
+      <span class="social-tag hash">#NutriçãoBrasil</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-logos">
+    <img src="https://email-editor-production.s3.amazonaws.com/images/222578/nb_Logotipo_05.png" alt="Nutrição Brasil">
+    <img src="https://email-editor-production.s3.amazonaws.com/images/222578/Science%20Play%20-%20Negativa.png" alt="Science Play">
+  </div>
+  <div class="footer-text">Nutrição Brasil 2026 — Realização <a href="https://nutricaobrasil.com.br" target="_blank">Science Play</a></div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');obs.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{let c='';secs.forEach(s=>{if(scrollY>=s.offsetTop-120)c=s.id});nls.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+</script>
+</body>
+</html>
